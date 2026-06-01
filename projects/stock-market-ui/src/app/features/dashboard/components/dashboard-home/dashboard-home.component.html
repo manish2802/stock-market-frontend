@@ -1,0 +1,30 @@
+<div class="dashboard-content">
+  <header class="content-header">
+    <h1>Market Overview</h1>
+    <p class="subtitle">Real-time insights into your watched symbols</p>
+  </header>
+
+
+
+
+
+  <section class="recent-activity">
+    <h2>Recent Activity</h2>
+    <div class="placeholder-table">
+      <p>No recent trades found. Start by searching for a ticker.</p>
+    </div>
+  </section>
+
+  <div class="stats-grid">
+    @for (metric of marketMetrics(); track metric.symbol) {
+    <div class="stat-card">
+      <span class="label">{{ metric.symbol }}</span>
+      <span class="value">{{ metric.value }}</span>
+      <span class="change" [class.positive]="metric.isPositive" [class.negative]="!metric.isPositive">
+        {{ metric.isPositive ? '+' : '' }}{{ metric.change }}% {{ metric.isPositive ? '↑' : '↓' }}
+      </span>
+    </div>
+    }
+  </div>
+
+</div>
