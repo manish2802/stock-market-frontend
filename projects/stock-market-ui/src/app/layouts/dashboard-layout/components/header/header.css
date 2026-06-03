@@ -1,0 +1,35 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.75rem 1.5rem;
+  color: #ffffff;
+  background: #1e293b;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.portfolio-summary {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .portfolio-summary {
+    white-space: normal;
+  }
+}

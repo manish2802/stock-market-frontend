@@ -1,0 +1,55 @@
+:host {
+  flex: 0 0 240px;
+}
+
+.sidebar {
+  width: 240px;
+  height: 100%;
+  border-right: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 1.5rem 0;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #475569;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+@media (max-width: 760px) {
+  :host {
+    flex-basis: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0;
+  }
+
+  nav ul {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+}

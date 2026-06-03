@@ -1,0 +1,15 @@
+.trading-home {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.trading-home h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.875rem;
+}
+
+.trading-home p {
+  margin: 0;
+  color: #64748b;
+}

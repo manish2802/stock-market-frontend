@@ -22,15 +22,11 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
 
   constructor(
     private webSocketService:
-      WebSocketService) { }
+      WebSocketService) { 
+        console.log('DashboardHomeComponent initialized');
+      }
       
-  marketMetrics = signal<MarketMetric[]>([
-    { symbol: 'NIFTY 50', value: '22,453.20', change: '1.24', isPositive: true },
-    { symbol: 'SENSEX', value: '73,876.15', change: '1.10', isPositive: true },
-    { symbol: 'Portfolio Value', value: '₹12,45,000', change: '0.45', isPositive: false }
-  ]);
-
-  recentActivity = signal<any[]>([]);
+  marketMetrics = signal<MarketMetric[]>([]);
 
   ngOnInit() {
     this.webSocketService.connect();
