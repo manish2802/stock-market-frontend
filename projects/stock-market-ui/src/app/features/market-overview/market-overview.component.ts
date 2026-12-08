@@ -1,8 +1,10 @@
 import { Component, OnInit, signal, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { WebSocketService } from '../../websocket.service';
+import { WebSocketService } from './websocket.service';
 import { Subscription } from 'rxjs';
-import { StockTable } from '../../../../shared/component/stock-table/stock-table';
-import { StockQuote } from '../../../../shared/models/stock';
+import { StockTable } from '../../shared/component/stock-table/stock-table';
+import { StockQuote } from '../../shared/models/stock';
+import { Router } from '@angular/router';
+import { MOCK_STOCKS } from '../../mock/mock-stock.data';
 
 export interface MarketMetric {
   symbol: string;
@@ -12,20 +14,23 @@ export interface MarketMetric {
 }
 
 @Component({
-  selector: 'app-dashboard-home',
+  selector: 'app-market-overview',
   standalone: true,
   imports: [StockTable],
-  templateUrl: './dashboard-home.component.html',
-  styleUrl: './dashboard-home.component.css',
+  templateUrl: './market-overview.component.html',
+  styleUrl: './market-overview.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class DashboardHomeComponent implements OnInit, OnDestroy {
+export class MarketOverviewComponent implements OnInit, OnDestroy {
 
   private stockSubscription?: Subscription;
   private topGainersSubscription?: Subscription;
   private topLosersSubscription?: Subscription;
 
   private allStockMap = new Map<string, StockQuote>();
+  private allStocksLive = false;
+  private topGainersLive = false;
+  private topLosersLive = false;
   private subscriptions = new Subscription();
 
   topGainers = signal<StockQuote[]>([]);
@@ -33,11 +38,15 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
   allStocks = signal<StockQuote[]>([]);
 
   constructor(
-    private webSocketService: WebSocketService) {
-    console.log('DashboardHomeComponent initialized');
+    private webSocketService: WebSocketService,
+    private router: Router) {
+    console.log('MarketOverviewComponent initialized');
   }
 
   ngOnInit(): void {
+    this.allStocks.set(MOCK_STOCKS);
+    this.topGainers.set(MOCK_STOCKS.filter(stock => stock.price > stock.previousClose));
+    this.topLosers.set(MOCK_STOCKS.filter(stock => stock.price < stock.previousClose));
 
     this.webSocketService.connect();
 
@@ -47,11 +56,13 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
 
           console.log('Received stock:', stock);
 
-          this.allStockMap.set(stock.symbol, stock);
+          if (!this.allStocksLive) {
+            this.allStocksLive = true;
+            this.allStockMap.clear();
+          }
 
-          this.allStocks.set(
-            Array.from(this.allStockMap.values())
-          );
+          this.allStockMap.set(stock.symbol, stock);
+          this.allStocks.set(Array.from(this.allStockMap.values()));
         },
         error: (error) => console.error('Stock WebSocket error:', error)
       })
@@ -63,6 +74,7 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
 
           console.log('Received top gainers:', stocks);
 
+          this.topGainersLive = true;
           this.topGainers.set(stocks);
         },
         error: (error) => console.error('Gainers WebSocket error:', error)
@@ -75,6 +87,7 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
 
           console.log('Received top losers:', stocks);
 
+          this.topLosersLive = true;
           this.topLosers.set(stocks);
         },
         error: (error) => console.error('Losers WebSocket error:', error)
@@ -82,6 +95,11 @@ export class DashboardHomeComponent implements OnInit, OnDestroy {
     );
   }
 
+  openTrade(stock: StockQuote): void {
+    this.router.navigate(['/dashboard/trading'], {
+      queryParams: { symbol: stock.symbol }
+    });
+  }
   ngOnDestroy() {
     this.stockSubscription?.unsubscribe();
     this.topGainersSubscription?.unsubscribe();

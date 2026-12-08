@@ -14,6 +14,7 @@
         <th>Change</th>
         <th>%</th>
         <th>Volume</th>
+        <th>Action</th>
       </tr>
     </thead>
 
@@ -36,6 +37,9 @@
         <td>{{(stock.previousClose > 0 ? (stock.price - stock.previousClose) / stock.previousClose * 100 : 0) | number:'1.2-2'}}%</td>
 
         <td>{{stock.volume}}</td>
+        <td>
+          <button type="button" (click)="openTrade.emit(stock)">Open</button>
+        </td>
 
       </tr>
     </tbody>

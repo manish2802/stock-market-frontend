@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, output } from '@angular/core';
 import { StockQuote } from '../../models/stock';
 import { CommonModule } from '@angular/common';
 
@@ -9,6 +9,8 @@ import { CommonModule } from '@angular/common';
   styleUrl: './stock-table.css',
 })
 export class StockTable {
+
+  readonly openTrade = output<StockQuote>();
 
   @Input() title!: string;
 

@@ -2,18 +2,21 @@
   <nav>
     <ul>
       <li>
-        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          Market Overview
+        <a routerLink="" routerLinkActive="active">
+          Dashboard
         </a>
       </li>
       <li>
-        <a routerLink="/dashboard/stocks" routerLinkActive="active">Stocks</a>
+        <a routerLink="market-overview" routerLinkActive="active">Market Overview</a>
       </li>
       <li>
-        <a routerLink="/dashboard/portfolio" routerLinkActive="active">My Holdings</a>
+        <a routerLink="portfolio" routerLinkActive="active">Portfolio</a>
       </li>
       <li>
-        <a routerLink="/dashboard/trading" routerLinkActive="active">Trading</a>
+        <a routerLink="portfolio" routerLinkActive="active">Orders</a>
+      </li>
+      <li>
+        <a routerLink="trading" routerLinkActive="active">Trading</a>
       </li>
     </ul>
   </nav>

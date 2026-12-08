@@ -1,1 +1,30 @@
 ng serve --project=stock-market-ui
+
+
+
+ng generate component layout/header --project=stock-market-ui
+ng generate component layout/sidebar --project=stock-market-ui
+ng generate component layout/main-layout --project=stock-market-ui
+ng generate component features/dashboard --project=stock-market-ui
+ng generate component features/market-watch --project=stock-market-ui
+ng generate component features/portfolio --project=stock-market-ui
+ng generate component features/orders --project=stock-market-ui
+ng generate component features/trading --project=stock-market-ui
+
+
+Component	Responsibility
+Header	Logo, search bar, notifications, user profile
+Sidebar	Navigation menu
+MainLayout	Combines Header, Sidebar and Router Outlet
+
+Dashboard	Market overview, index cards, charts, market summary
+MarketWatch	Stock list, stock prices, search and filters
+Portfolio	User holdings, investment value, profit/loss
+Orders	Order history, pending orders, completed orders
+Trading	Buy stock, sell stock, order placement
+
+
+
+g generate component shared/components/trading --project=stock-market-ui
+
+

@@ -1,4 +1,64 @@
 <section class="trading-home">
-  <h1>Trading</h1>
-  <p>Order entry and trade activity will appear here.</p>
+  <header>
+    <h1>Place Trade</h1>
+    <p>Review and submit an order.</p>
+  </header>
+
+  <form [formGroup]="tradeForm" (ngSubmit)="submit()" class="trade-form">
+    <div class="side-selector" aria-label="Trade side">
+      <button
+        type="button"
+        [class.active]="tradeForm.controls.side.value === 'BUY'"
+        (click)="setSide('BUY')">
+        Buy
+      </button>
+      <button
+        type="button"
+        [class.active]="tradeForm.controls.side.value === 'SELL'"
+        (click)="setSide('SELL')">
+        Sell
+      </button>
+    </div>
+
+    <label>
+      Symbol
+      <input formControlName="symbol" placeholder="e.g. AAPL" />
+    </label>
+
+    <div class="form-grid">
+      <label>
+        Quantity
+        <input type="number" min="1" formControlName="quantity" />
+      </label>
+
+      <label>
+        Order type
+        <select formControlName="orderType">
+          <option value="MARKET">Market</option>
+          <option value="LIMIT">Limit</option>
+        </select>
+      </label>
+    </div>
+
+    @if (tradeForm.controls.orderType.value === 'LIMIT') {
+      <label>
+        Limit price
+        <input type="number" min="0.01" step="0.01" formControlName="price" />
+      </label>
+    }
+
+    @if (tradeForm.invalid && tradeForm.touched) {
+      <p class="error">Complete all required fields.</p>
+    }
+
+    @if (submitted() && tradeForm.valid) {
+      <p class="success">Trade order submitted.</p>
+    }
+
+    <button type="submit" class="submit-button">
+      {{ tradeForm.controls.side.value }}
+      {{ tradeForm.controls.quantity.value || '' }}
+      {{ tradeForm.controls.symbol.value || 'stock' }}
+    </button>
+  </form>
 </section>

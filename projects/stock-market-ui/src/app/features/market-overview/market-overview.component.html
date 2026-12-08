@@ -15,6 +15,6 @@
     }
   </div> -->
 </div>
-<app-stock-table [stocks]="topGainers()" [title]="'Top Gainers'"></app-stock-table>
-<app-stock-table [stocks]="topLosers()" [title]="'Top Losers'"></app-stock-table>
-<app-stock-table [stocks]="allStocks()" [title]="'All Stocks'"></app-stock-table>
+<app-stock-table [stocks]="topGainers()" [title]="'Top Gainers'" (openTrade)="openTrade($event)"></app-stock-table>
+<app-stock-table [stocks]="topLosers()" [title]="'Top Losers'" (openTrade)="openTrade($event)"></app-stock-table>
+<app-stock-table [stocks]="allStocks()" [title]="'All Stocks'" (openTrade)="openTrade($event)"></app-stock-table>

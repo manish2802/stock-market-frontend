@@ -1,13 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SharedLoader } from 'shared-lib';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SharedLoader],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('stock-market-ui');
-}
+export class App {}

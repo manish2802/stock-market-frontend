@@ -6,10 +6,9 @@ import { Footer } from './components/footer/footer';
 
 @Component({
   selector: 'app-dashboard-layout',
-  imports: [RouterOutlet, Header, Sidebar,Footer],
+  standalone: true,
+  imports: [RouterOutlet, Header, Sidebar, Footer],
   templateUrl: './dashboard-layout.html',
   styleUrl: './dashboard-layout.css',
 })
-export class DashboardLayout {
-
-}
+export class DashboardLayout {}
