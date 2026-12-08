@@ -1,6 +1,8 @@
-import { Component, OnInit, signal, OnDestroy } from '@angular/core';
+import { Component, OnInit, signal, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { WebSocketService } from '../../websocket.service';
 import { Subscription } from 'rxjs';
+import { StockTable } from '../../../../shared/component/stock-table/stock-table';
+import { StockQuote } from '../../../../shared/models/stock';
 
 export interface MarketMetric {
   symbol: string;
@@ -12,52 +14,77 @@ export interface MarketMetric {
 @Component({
   selector: 'app-dashboard-home',
   standalone: true,
+  imports: [StockTable],
   templateUrl: './dashboard-home.component.html',
-  styleUrl: './dashboard-home.component.css'
+  styleUrl: './dashboard-home.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DashboardHomeComponent implements OnInit, OnDestroy {
 
-  test = signal<string | undefined>(undefined);
   private stockSubscription?: Subscription;
+  private topGainersSubscription?: Subscription;
+  private topLosersSubscription?: Subscription;
+
+  private allStockMap = new Map<string, StockQuote>();
+  private subscriptions = new Subscription();
+
+  topGainers = signal<StockQuote[]>([]);
+  topLosers = signal<StockQuote[]>([]);
+  allStocks = signal<StockQuote[]>([]);
 
   constructor(
-    private webSocketService:
-      WebSocketService) { 
-        console.log('DashboardHomeComponent initialized');
-      }
-      
-  marketMetrics = signal<MarketMetric[]>([]);
+    private webSocketService: WebSocketService) {
+    console.log('DashboardHomeComponent initialized');
+  }
 
-  ngOnInit() {
+  ngOnInit(): void {
+
     this.webSocketService.connect();
-    this.stockSubscription = this.webSocketService.getStockUpdates().subscribe((update) => {
-      // Extract properties with fallback for different naming conventions (symbol, ticker, s, etc.)
-      const symbol = update.symbol ?? update.ticker ?? update.s;
-      const currentPrice = update.price ?? update.value ?? update.lastPrice ?? update.p ?? 'N/A';
-      const change = update.change ?? update.c ?? '0.00';
-      const isPositive = update.isPositive ?? (parseFloat(change) >= 0);
 
-      if (!symbol) return; // Ignore updates without a valid identifier
+    this.subscriptions.add(
+      this.webSocketService.getStockUpdates().subscribe({
+        next: (stock: StockQuote) => {
 
-      this.marketMetrics.update(metrics => {
-        const index = metrics.findIndex(m => m.symbol === symbol);
-        
-        if (index !== -1) {
-          // Update existing metric
-          const updatedList = [...metrics];
-          updatedList[index] = { ...updatedList[index], value: currentPrice, change, isPositive };
-          return updatedList;
-        }
-        
-        // Dynamic stock behavior: add new symbols to the grid automatically
-        return [...metrics, { symbol, value: currentPrice, change, isPositive }];
-      });
+          console.log('Received stock:', stock);
 
-      this.test.set(`${symbol}: ${currentPrice}`);
-    });
+          this.allStockMap.set(stock.symbol, stock);
+
+          this.allStocks.set(
+            Array.from(this.allStockMap.values())
+          );
+        },
+        error: (error) => console.error('Stock WebSocket error:', error)
+      })
+    );
+
+    this.subscriptions.add(
+      this.webSocketService.getTopGainersUpdates().subscribe({
+        next: (stocks: StockQuote[]) => {
+
+          console.log('Received top gainers:', stocks);
+
+          this.topGainers.set(stocks);
+        },
+        error: (error) => console.error('Gainers WebSocket error:', error)
+      })
+    );
+
+    this.subscriptions.add(
+      this.webSocketService.getTopLosersUpdates().subscribe({
+        next: (stocks: StockQuote[]) => {
+
+          console.log('Received top losers:', stocks);
+
+          this.topLosers.set(stocks);
+        },
+        error: (error) => console.error('Losers WebSocket error:', error)
+      })
+    );
   }
 
   ngOnDestroy() {
     this.stockSubscription?.unsubscribe();
+    this.topGainersSubscription?.unsubscribe();
+    this.topLosersSubscription?.unsubscribe();
   }
 }

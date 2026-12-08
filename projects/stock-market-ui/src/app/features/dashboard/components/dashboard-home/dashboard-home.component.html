@@ -3,7 +3,7 @@
     <h1>Market Overview</h1>
     <p class="subtitle">Real-time insights into your watched symbols</p>
   </header>
-  <div class="stats-grid">
+ <!--  <div class="stats-grid">
     @for (metric of marketMetrics(); track metric.symbol) {
     <div class="stat-card">
       <span class="label">{{ metric.symbol }}</span>
@@ -13,5 +13,8 @@
       </span>
     </div>
     }
-  </div>
+  </div> -->
 </div>
+<app-stock-table [stocks]="topGainers()" [title]="'Top Gainers'"></app-stock-table>
+<app-stock-table [stocks]="topLosers()" [title]="'Top Losers'"></app-stock-table>
+<app-stock-table [stocks]="allStocks()" [title]="'All Stocks'"></app-stock-table>

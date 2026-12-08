@@ -1,1 +1,40 @@
-<p>top-gainers works!</p>
+<div class="top-gainers-container">
+  <div class="header-section">
+    <h3>Top Gainers</h3>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="gainers-table">
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Price</th>
+          <th>Change</th>
+          <th>% Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (gainer of gainers(); track gainer.symbol) {
+          <tr>
+            <td class="symbol">{{ gainer.symbol }}</td>
+            <td>{{ gainer.price }}</td>
+            <td [class.positive-change]="+gainer.change >= 0" [class.negative-change]="+gainer.change < 0">
+              {{ +gainer.change > 0 ? '+' : '' }}{{ gainer.change }}
+            </td>
+            <td class="percentage-cell">{{ gainer.percentage }}%</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="loading-state">
+              @if (isLoading()) {
+                <span class="spinner"></span> Connecting to market stream...
+              } @else {
+                No gainers found at this time.
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

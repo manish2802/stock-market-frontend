@@ -1,0 +1,45 @@
+<div class="card">
+
+  <div class="card-header">
+    <h3>{{title}}</h3>
+  </div>
+
+  <table class="table table-striped">
+
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th>Exchange</th>
+        <th>Price</th>
+        <th>Change</th>
+        <th>%</th>
+        <th>Volume</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let stock of stocks">
+
+        <td>{{stock.symbol}}</td>
+        <td>{{stock.exchange}}</td>
+
+        <td>{{stock.price | number:'1.2-2'}}</td>
+
+        <td>
+          <span
+            [class.text-success]="stock.price > stock.previousClose"
+            [class.text-danger]="stock.price < stock.previousClose">
+            {{(stock.price - stock.previousClose) | number:'1.2-2'}}
+          </span>
+        </td>
+
+        <td>{{(stock.previousClose > 0 ? (stock.price - stock.previousClose) / stock.previousClose * 100 : 0) | number:'1.2-2'}}%</td>
+
+        <td>{{stock.volume}}</td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

@@ -23,12 +23,6 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/portfolio/portfolio-module')
             .then(m => m.PortfolioModule)
-      },
-      {
-        path: 'trading',
-        loadChildren: () =>
-          import('./features/trading/trading-module')
-            .then(m => m.TradingModule)
       }
     ]
   },
