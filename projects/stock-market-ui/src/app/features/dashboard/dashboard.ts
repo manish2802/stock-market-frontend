@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 import { DashboardService } from './services/dashboard';
 import { keycloak, waitForKeycloak } from '../../core/auth/keycloak';
@@ -45,9 +45,9 @@ export class Dashboard implements OnInit {
 
   private dashboardService = inject(DashboardService);
 
-  dashboardData: DashboardData | null = null;
-  isLoading = false;
-  loadError = '';
+  dashboardData = signal<DashboardData | null>(null);
+  isLoading = signal(false);
+  loadError = signal('');
 
   ngOnInit(): void {
     void this.loadDashboard();
@@ -57,24 +57,26 @@ export class Dashboard implements OnInit {
     await waitForKeycloak();
 
     if (keycloak.authenticated !== true) {
-      this.isLoading = false;
-      this.loadError = 'Please log in to load dashboard data';
+      this.isLoading.set(true);
+      this.loadError.set('');
       return;
     }
 
-    this.isLoading = true;
-    this.loadError = '';
+    this.isLoading.set(true);
+    this.loadError.set('');
 
     this.dashboardService.getDashboard().pipe(
-      finalize(() => this.isLoading = false)
+      finalize(() => this.isLoading.set(false))
     ).subscribe({
       next: (response: DashboardData) => {
-        this.dashboardData = response;
+        this.dashboardData.set(response);
       },
       error: (error: HttpErrorResponse) => {
-        this.loadError = error.status
-          ? `Dashboard API returned HTTP ${error.status}`
-          : 'Dashboard API could not be reached';
+        this.loadError.set(
+          error.status
+            ? `Dashboard API returned HTTP ${error.status}`
+            : 'Dashboard API could not be reached'
+        );
         console.error('Dashboard API Error:', error);
       }
     });
