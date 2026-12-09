@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Websocket } from './websocket';
+import { Dashboard } from './dashboard';
 
-describe('Websocket', () => {
-  let service: Websocket;
+describe('Dashboard', () => {
+  let service: Dashboard;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Websocket);
+    service = TestBed.inject(Dashboard);
   });
 
   it('should be created', () => {

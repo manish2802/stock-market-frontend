@@ -1,0 +1,74 @@
+<section class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">Market overview</p>
+      <h1>Dashboard</h1>
+    </div>
+  </header>
+
+  @if (isLoading && !dashboardData) {
+    <p class="loading">Loading market dashboard...</p>
+  } @else if (loadError) {
+    <div class="error-state">
+      <p>{{ loadError }}</p>
+      <button type="button" (click)="loadDashboard()">Retry</button>
+    </div>
+  } @else if (dashboardData; as data) {
+    <section class="indices-grid" aria-label="Market indices">
+      @for (index of data.indices; track index.name) {
+        <article class="index-card">
+          <div class="index-heading">
+            <h2>{{ index.name }}</h2>
+            <span [class.negative]="index.percentageChange < 0">
+              {{ index.percentageChange >= 0 ? '+' : '' }}{{ index.percentageChange }}%
+            </span>
+          </div>
+          <strong>{{ index.value | number:'1.2-2' }}</strong>
+          <p [class.negative]="index.change < 0">
+            {{ index.change >= 0 ? '+' : '' }}{{ index.change | number:'1.2-2' }}
+          </p>
+        </article>
+      }
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel market-summary">
+        <h2>Market summary</h2>
+        <div class="summary-list">
+          <div><span>Advances</span><strong class="positive">{{ data.summary.advances }}</strong></div>
+          <div><span>Declines</span><strong class="negative">{{ data.summary.declines }}</strong></div>
+          <div><span>Unchanged</span><strong>{{ data.summary.unchanged }}</strong></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Top gainers</h2>
+        @for (stock of data.topGainers; track stock.symbol) {
+          <div class="stock-row">
+            <div><strong>{{ stock.symbol }}</strong><span>₹{{ stock.price | number:'1.0-2' }}</span></div>
+            <strong class="positive">+{{ stock.percentageChange }}%</strong>
+          </div>
+        }
+      </article>
+
+      <article class="panel">
+        <h2>Top losers</h2>
+        @for (stock of data.topLosers; track stock.symbol) {
+          <div class="stock-row">
+            <div><strong>{{ stock.symbol }}</strong><span>₹{{ stock.price | number:'1.0-2' }}</span></div>
+            <strong class="negative">{{ stock.percentageChange }}%</strong>
+          </div>
+        }
+      </article>
+
+      <article class="panel portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-values">
+          <div><span>Total investment</span><strong>₹{{ data.portfolio.totalInvestment | number:'1.0-2' }}</strong></div>
+          <div><span>Current value</span><strong>₹{{ data.portfolio.currentValue | number:'1.0-2' }}</strong></div>
+          <div><span>Profit / loss</span><strong class="positive">+₹{{ data.portfolio.profitLoss | number:'1.0-2' }}</strong></div>
+        </div>
+      </article>
+    </section>
+  }
+</section>

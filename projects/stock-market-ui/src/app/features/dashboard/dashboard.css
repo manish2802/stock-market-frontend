@@ -1,0 +1,155 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  min-height: 100%;
+  color: #18212f;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.dashboard-header h1,
+.panel h2,
+.index-card h2 {
+  margin: 0;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.indices-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.index-card,
+.panel {
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.index-card {
+  padding: 16px;
+}
+
+.index-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.index-card h2 {
+  font-size: 14px;
+}
+
+.index-heading span,
+.index-card p,
+.positive {
+  color: #15803d;
+}
+
+.index-card strong {
+  display: block;
+  font-size: 22px;
+}
+
+.index-card p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
+.negative {
+  color: #b42318 !important;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.summary-list,
+.portfolio-values {
+  display: grid;
+  gap: 10px;
+}
+
+.summary-list div,
+.portfolio-values div,
+.stock-row,
+.stock-row div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stock-row {
+  min-height: 46px;
+  border-top: 1px solid #edf0f4;
+}
+
+.stock-row div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.stock-row div span,
+.portfolio-values span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.portfolio {
+  grid-column: span 1;
+}
+
+.loading {
+  color: #6b7280;
+}
+
+@media (max-width: 1100px) {
+  .indices-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .indices-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

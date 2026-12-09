@@ -1,10 +1,23 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 import { DashboardLayout } from './layouts/dashboard-layout/dashboard-layout';
 export const routes: Routes = [
   {
-    path: 'dashboard',
+    path: '',
     component: DashboardLayout,
+    canActivate: [authGuard],
     children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./features/dashboard/dashboard')
+            .then(m => m.Dashboard)
+      },
       {
         path: 'market-overview',
         loadComponent: () =>
@@ -12,35 +25,19 @@ export const routes: Routes = [
             .then(m => m.MarketOverviewComponent)
       },
       {
-        path: 'market-list',
-        loadComponent: () =>
-          import('./features/stock/components/stock-list/stock-list')
-            .then(m => m.StockList)
-      },
-      {
         path: 'portfolio',
         loadComponent: () =>
           import('./features/portfolio/components/portfolio-dashboard/portfolio-dashboard')
             .then(m => m.PortfolioDashboard)
-      },
-      {
-        path: 'trading',
-        loadComponent: () =>
-          import('./features/trading/components/trading-home/trading-home')
-            .then(m => m.TradingHome)
       }
     ]
   },
   {
-    path: 'trade',
+    path: 'trading',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./shared/component/trading/trading')
-        .then(m => m.Trading)
-  },
-  {
-    path: '',
-    redirectTo: 'dashboard',
-    pathMatch: 'full'
+        .then(m => m.TradingHome)
   },
   {
     path: '**',

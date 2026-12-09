@@ -18,3 +18,11 @@
 <app-stock-table [stocks]="topGainers()" [title]="'Top Gainers'" (openTrade)="openTrade($event)"></app-stock-table>
 <app-stock-table [stocks]="topLosers()" [title]="'Top Losers'" (openTrade)="openTrade($event)"></app-stock-table>
 <app-stock-table [stocks]="allStocks()" [title]="'All Stocks'" (openTrade)="openTrade($event)"></app-stock-table>
+
+@if (selectedStock(); as stock) {
+  <div class="trade-overlay" role="dialog" aria-modal="true" (click)="closeTrade()">
+    <div class="trade-dialog" (click)="$event.stopPropagation()">
+      <app-trading-home [symbol]="stock.symbol" (closed)="closeTrade()" />
+    </div>
+  </div>
+}

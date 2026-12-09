@@ -5,6 +5,7 @@ ng serve --project=stock-market-ui
 ng generate component layout/header --project=stock-market-ui
 ng generate component layout/sidebar --project=stock-market-ui
 ng generate component layout/main-layout --project=stock-market-ui
+
 ng generate component features/dashboard --project=stock-market-ui
 ng generate component features/market-watch --project=stock-market-ui
 ng generate component features/portfolio --project=stock-market-ui
@@ -25,6 +26,6 @@ Trading	Buy stock, sell stock, order placement
 
 
 
-g generate component shared/components/trading --project=stock-market-ui
+ng generate component shared/components/trading --project=stock-market-ui
 
 

@@ -3,8 +3,8 @@ import { WebSocketService } from './websocket.service';
 import { Subscription } from 'rxjs';
 import { StockTable } from '../../shared/component/stock-table/stock-table';
 import { StockQuote } from '../../shared/models/stock';
-import { Router } from '@angular/router';
 import { MOCK_STOCKS } from '../../mock/mock-stock.data';
+import { TradingHome } from '../../shared/component/trading/trading';
 
 export interface MarketMetric {
   symbol: string;
@@ -16,7 +16,7 @@ export interface MarketMetric {
 @Component({
   selector: 'app-market-overview',
   standalone: true,
-  imports: [StockTable],
+  imports: [StockTable, TradingHome],
   templateUrl: './market-overview.component.html',
   styleUrl: './market-overview.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -36,10 +36,9 @@ export class MarketOverviewComponent implements OnInit, OnDestroy {
   topGainers = signal<StockQuote[]>([]);
   topLosers = signal<StockQuote[]>([]);
   allStocks = signal<StockQuote[]>([]);
+  selectedStock = signal<StockQuote | null>(null);
 
-  constructor(
-    private webSocketService: WebSocketService,
-    private router: Router) {
+  constructor(private webSocketService: WebSocketService) {
     console.log('MarketOverviewComponent initialized');
   }
 
@@ -96,9 +95,11 @@ export class MarketOverviewComponent implements OnInit, OnDestroy {
   }
 
   openTrade(stock: StockQuote): void {
-    this.router.navigate(['/dashboard/trading'], {
-      queryParams: { symbol: stock.symbol }
-    });
+    this.selectedStock.set(stock);
+  }
+
+  closeTrade(): void {
+    this.selectedStock.set(null);
   }
   ngOnDestroy() {
     this.stockSubscription?.unsubscribe();
