@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { catchError, Observable, throwError } from 'rxjs';
+import { DashboardData } from '../models/dashboard-data';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,12 @@ export class DashboardService {
 
   constructor(private http: HttpClient) {}
 
-  getDashboard(): Observable<any> {
-    return this.http.get<any>(this.apiUrl);
+  getDashboard(): Observable<DashboardData> {
+    return this.http.get<DashboardData>(this.apiUrl).pipe(
+      catchError((error: HttpErrorResponse) => {
+        console.error('Failed to load dashboard data:', error);
+        return throwError(() => error);
+      })
+    );
   }
 }

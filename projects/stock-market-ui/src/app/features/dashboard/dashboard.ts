@@ -2,37 +2,9 @@ import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { finalize } from 'rxjs';
-import { DashboardService } from './services/dashboard';
+import {  DashboardService } from './services/dashboard';
 import { keycloak, waitForKeycloak } from '../../core/auth/keycloak';
-
-interface MarketIndex {
-  name: string;
-  value: number;
-  change: number;
-  percentageChange: number;
-}
-
-interface StockMove {
-  symbol: string;
-  price: number;
-  percentageChange: number;
-}
-
-interface DashboardData {
-  indices: MarketIndex[];
-  summary: {
-    advances: number;
-    declines: number;
-    unchanged: number;
-  };
-  topGainers: StockMove[];
-  topLosers: StockMove[];
-  portfolio: {
-    totalInvestment: number;
-    currentValue: number;
-    profitLoss: number;
-  };
-}
+import { DashboardData } from './models/dashboard-data';
 
 @Component({
   selector: 'app-dashboard',
