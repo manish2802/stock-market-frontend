@@ -29,6 +29,7 @@
             "security": {
               "allowedHosts": [
                 "localhost",
+                "localhost:5000",
                 "*.app.github.dev"
               ]
             },
@@ -75,7 +76,8 @@
             "proxyConfig": "proxy.conf.json",
             "allowedHosts": [
               ".app.github.dev",
-              "localhost"
+              "localhost",
+              "localhost:5000"
             ]
            
           },
