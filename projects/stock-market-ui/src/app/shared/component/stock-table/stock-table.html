@@ -2,9 +2,20 @@
 
   <div class="card-header">
     <h3>{{title}}</h3>
+    <input
+      type="search"
+      class="symbol-search"
+      placeholder="Search by symbol"
+      aria-label="Search stocks by symbol"
+      [ngModel]="searchTerm"
+      (ngModelChange)="onSearchChange($event)">
   </div>
 
-  <table class="table table-striped">
+  <div *ngIf="loading" class="table-loader">
+    <lib-shared-loader label="Loading stocks..."></lib-shared-loader>
+  </div>
+
+  <table *ngIf="!loading" class="table table-striped">
 
     <thead>
       <tr>
@@ -19,7 +30,7 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let stock of stocks">
+      <tr *ngFor="let stock of paginatedStocks">
 
         <td>{{stock.symbol}}</td>
         <td>{{stock.exchange}}</td>
@@ -42,8 +53,27 @@
         </td>
 
       </tr>
+      <tr *ngIf="filteredStocks.length === 0">
+        <td colspan="7" class="empty-state">No stocks match the symbol.</td>
+      </tr>
     </tbody>
 
   </table>
+
+  <div *ngIf="!loading" class="pagination" aria-label="Stock table pagination">
+    <button
+      type="button"
+      (click)="previousPage()"
+      [disabled]="currentPage === 1">
+      Previous
+    </button>
+    <span>Page {{currentPage}} of {{totalPages}}</span>
+    <button
+      type="button"
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages">
+      Next
+    </button>
+  </div>
 
 </div>

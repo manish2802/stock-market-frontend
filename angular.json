@@ -32,6 +32,7 @@
             "ssr": {
               "entry": "projects/stock-market-ui/src/server.ts"
             }
+            
           },
           "configurations": {
             "production": {
@@ -63,21 +64,18 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
-          "builder": "@angular/build:dev-server",
-          "options": {
-            "proxyConfig": "proxy.conf.json"
-          },
-          "configurations": {
-            "production": {
-              "buildTarget": "stock-market-ui:build:production"
-            },
-            "development": {
-              "buildTarget": "stock-market-ui:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
+       "serve": {
+  "builder": "@angular/build:dev-server"
+  "configurations": {
+    "production": {
+      "buildTarget": "stock-market-ui:build:production"
+    },
+    "development": {
+      "buildTarget": "stock-market-ui:build:development"
+    }
+  },
+  "defaultConfiguration": "development"
+},
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
         },

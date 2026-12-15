@@ -1,5 +1,12 @@
 {
-  "/api": {
+  "/api/v1/orders": {
+    "target": "https://localhost:9002",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    
+  },
+  "/api/dashboard": {
     "target": "http://localhost:9008",
     "secure": false,
     "changeOrigin": true,

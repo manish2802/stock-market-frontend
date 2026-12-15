@@ -36,7 +36,7 @@ export const routes: Routes = [
     path: 'trading',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./shared/component/trading/trading')
+      import('./features/market-overview/component/trading/trading')
         .then(m => m.TradingHome)
   },
   {

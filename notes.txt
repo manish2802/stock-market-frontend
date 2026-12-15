@@ -28,4 +28,9 @@ Trading	Buy stock, sell stock, order placement
 
 ng generate component shared/components/trading --project=stock-market-ui
 
-
+++++++++++++++++++++++++
+create order features:
+++++++++++++++++++++++++
+D:\PROFESSIONALIT_GitRepository_WorkSpace\PIJRTP07_StockeMarket_Backend_API_Workspace\Manish-Github\stock-market-workspace>ng generate component features/orders --project=stock-market-ui
+D:\PROFESSIONALIT_GitRepository_WorkSpace\PIJRTP07_StockeMarket_Backend_API_Workspace\Manish-Github\stock-market-workspace>ng generate component features/orders/order-history --project=stock-market-ui
+D:\PROFESSIONALIT_GitRepository_WorkSpace\PIJRTP07_StockeMarket_Backend_API_Workspace\Manish-Github\stock-market-workspace>ng generate component features/orders/service/ordersservice --project=stock-market-ui

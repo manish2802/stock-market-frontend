@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TopGainers } from './top-gainers';
+import { Ordersservice } from './ordersservice';
 
-describe('TopGainers', () => {
-  let component: TopGainers;
-  let fixture: ComponentFixture<TopGainers>;
+describe('Ordersservice', () => {
+  let component: Ordersservice;
+  let fixture: ComponentFixture<Ordersservice>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TopGainers]
+      imports: [Ordersservice]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TopGainers);
+    fixture = TestBed.createComponent(Ordersservice);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

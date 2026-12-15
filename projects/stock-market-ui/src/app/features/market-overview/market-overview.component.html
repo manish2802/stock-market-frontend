@@ -3,21 +3,9 @@
     <h1>Market Overview</h1>
     <p class="subtitle">Real-time insights into your watched symbols</p>
   </header>
- <!--  <div class="stats-grid">
-    @for (metric of marketMetrics(); track metric.symbol) {
-    <div class="stat-card">
-      <span class="label">{{ metric.symbol }}</span>
-      <span class="value">{{ metric.value }}</span>
-      <span class="change" [class.positive]="metric.isPositive" [class.negative]="!metric.isPositive">
-        {{ metric.isPositive ? '+' : '-' }}{{ metric.change }}% {{ metric.isPositive ? '↑' : '↓' }}
-      </span>
-    </div>
-    }
-  </div> -->
+
 </div>
-<app-stock-table [stocks]="topGainers()" [title]="'Top Gainers'" (openTrade)="openTrade($event)"></app-stock-table>
-<app-stock-table [stocks]="topLosers()" [title]="'Top Losers'" (openTrade)="openTrade($event)"></app-stock-table>
-<app-stock-table [stocks]="allStocks()" [title]="'All Stocks'" (openTrade)="openTrade($event)"></app-stock-table>
+ <app-stock-table [stocks]="allStocks()" [title]="'All Stocks'" (openTrade)="openTrade($event)"></app-stock-table>
 
 @if (selectedStock(); as stock) {
   <div class="trade-overlay" role="dialog" aria-modal="true" (click)="closeTrade()">

@@ -11,6 +11,10 @@
   background: #fcfdfe;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid #edf2f7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .card-header h3 {
@@ -20,10 +24,29 @@
   color: #2d3748;
 }
 
+.symbol-search {
+  min-width: 220px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.symbol-search:focus {
+  border-color: #4a5568;
+  outline: 2px solid rgba(74, 85, 104, 0.15);
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;
   font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.table-loader {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
 }
 
 .table th, .table td {
@@ -61,4 +84,48 @@
 
 .text-danger {
   color: #e53e3e;
+}
+
+.empty-state {
+  color: #718096;
+  text-align: center !important;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #edf2f7;
+  color: #4a5568;
+}
+
+.pagination button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .card-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .symbol-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
 }

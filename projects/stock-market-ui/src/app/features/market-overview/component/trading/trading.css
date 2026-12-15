@@ -75,8 +75,7 @@ label {
   font-weight: 600;
 }
 
-input,
-select {
+input {
   min-height: 44px;
   box-sizing: border-box;
   border: 1px solid #cbd5e1;
@@ -99,6 +98,10 @@ select {
 
 .success {
   margin: 0;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 0.75rem;
+  background: #f0fdf4;
   color: #15803d;
 }
 
