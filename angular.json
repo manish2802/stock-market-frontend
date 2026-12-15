@@ -27,7 +27,10 @@
             "server": "projects/stock-market-ui/src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": [
+                "localhost",
+                "*.app.github.dev"
+              ]
             },
             "ssr": {
               "entry": "projects/stock-market-ui/src/server.ts"
@@ -64,28 +67,28 @@
           },
           "defaultConfiguration": "production"
         },
-       "serve": {
-  "builder": "@angular/build:dev-server",
-  "options": {
-    "host": "0.0.0.0",
-    "port": 5000,
-    "proxyConfig": "proxy.conf.json",
-    "allowedHosts": [
-      ".app.github.dev",
-      "localhost"
-    ],
-    "trustProxyHeaders": true
-  },
-  "configurations": {
-    "production": {
-      "buildTarget": "stock-market-ui:build:production"
-    },
-    "development": {
-      "buildTarget": "stock-market-ui:build:development"
-    }
-  },
-  "defaultConfiguration": "development"
-},
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "host": "0.0.0.0",
+            "port": 5000,
+            "proxyConfig": "proxy.conf.json",
+            "allowedHosts": [
+              ".app.github.dev",
+              "localhost"
+            ]
+           
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "stock-market-ui:build:production"
+            },
+            "development": {
+              "buildTarget": "stock-market-ui:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
         "extract-i18n": {
           "builder": "@angular/build:extract-i18n"
         },
