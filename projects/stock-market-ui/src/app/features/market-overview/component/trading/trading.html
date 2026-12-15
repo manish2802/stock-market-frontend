@@ -1,0 +1,71 @@
+<section class="trading-home">
+  <header>
+    <div>
+      <h1>Place Trade</h1>
+      <p>Review and submit an order.</p>
+    </div>
+    <button type="button" class="close-button" aria-label="Close trading form" (click)="closed.emit()">x</button>
+  </header>
+
+  <form [formGroup]="tradeForm" (ngSubmit)="submit()" class="trade-form">
+    <div class="side-selector" aria-label="Trade side">
+      <button
+        type="button"
+        [class.active]="tradeForm.controls.side.value === 'BUY'"
+        (click)="setSide('BUY')">
+        Buy
+      </button>
+      <button
+        type="button"
+        [class.active]="tradeForm.controls.side.value === 'SELL'"
+        (click)="setSide('SELL')">
+        Sell
+      </button>
+    </div>
+
+    <label>
+      Account number
+      <input formControlName="accountNumber" autocomplete="off" />
+    </label>
+
+    <label>
+      Symbol
+      <input formControlName="symbol" placeholder="e.g. AAPL" />
+    </label>
+
+    <div class="form-grid">
+      <label>
+        Quantity
+        <input type="number" min="1" formControlName="quantity" />
+      </label>
+
+      <label>
+        Price
+        <input type="number" min="0.01" step="0.01" formControlName="price" />
+      </label>
+    </div>
+
+    @if (tradeForm.invalid && tradeForm.touched) {
+      <p class="error">Complete all required fields.</p>
+    }
+
+    @if (submitError()) {
+      <p class="error">{{ submitError() }}</p>
+    }
+
+    @if (orderResponse(); as response) {
+      <p class="success" role="status" aria-live="polite">
+        Order submitted successfully. ID: {{ response.orderId }} ({{ response.status }}).
+      </p>
+    }
+
+    <button type="submit" class="submit-button" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Submitting...' : '' }}
+      @if (!isSubmitting()) {
+      {{ tradeForm.controls.side.value }}
+      {{ tradeForm.controls.quantity.value || '' }}
+      {{ tradeForm.controls.symbol.value || 'stock' }}
+      }
+    </button>
+  </form>
+</section>
