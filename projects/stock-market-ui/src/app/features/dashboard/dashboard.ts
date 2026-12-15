@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { finalize, Subscription } from 'rxjs';
 import { DashboardService } from './services/dashboardservice';
-import { keycloak, waitForKeycloak } from '../../core/auth/keycloak';
+import { isKeycloakEnabled, keycloak, waitForKeycloak } from '../../core/auth/keycloak';
 import { DashboardData } from './models/dashboard-data';
 import { StockQuote } from '../../shared/models/stock';
 import { MOCK_STOCKS } from '../../mock/mock-stock.data';
@@ -39,7 +39,6 @@ export class Dashboard implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     void this.loadDashboard();
-
     this.topGainers.set(MOCK_STOCKS.filter(stock => stock.price > stock.previousClose));
     this.topLosers.set(MOCK_STOCKS.filter(stock => stock.price < stock.previousClose));
 
@@ -48,7 +47,7 @@ export class Dashboard implements OnInit, OnDestroy {
   async loadDashboard(): Promise<void> {
     await waitForKeycloak();
 
-    if (keycloak.authenticated !== true) {
+    if (isKeycloakEnabled() && keycloak.authenticated !== true) {
       this.isLoading.set(true);
       this.loadError.set('');
       return;

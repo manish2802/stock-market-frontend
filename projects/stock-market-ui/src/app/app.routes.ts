@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     component: DashboardLayout,
-    //canActivate: [authGuard],
+    canActivate: [authGuard],
     children: [
       {
         path: '',
@@ -34,7 +34,7 @@ export const routes: Routes = [
   },
   {
     path: 'trading',
-    //canActivate: [authGuard],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/market-overview/component/trading/trading')
         .then(m => m.TradingHome)

@@ -9,7 +9,15 @@ export const keycloak = new Keycloak({
 
 let initialization: Promise<boolean> | undefined;
 
+export function isKeycloakEnabled(): boolean {
+  return environment.keycloak.enabled;
+}
+
 export function initializeKeycloak(): Promise<boolean> {
+  if (!isKeycloakEnabled()) {
+    return Promise.resolve(true);
+  }
+
   if (typeof window === 'undefined') {
     return Promise.resolve(false);
   }
@@ -25,6 +33,10 @@ export function initializeKeycloak(): Promise<boolean> {
 }
 
 export function waitForKeycloak(): Promise<boolean> {
+  if (!isKeycloakEnabled()) {
+    return Promise.resolve(true);
+  }
+
   if (typeof window === 'undefined') {
     return Promise.resolve(false);
   }

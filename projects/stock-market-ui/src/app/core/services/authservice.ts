@@ -1,12 +1,16 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
-import { keycloak, waitForKeycloak } from '../auth/keycloak';
+import { isKeycloakEnabled, keycloak, waitForKeycloak } from '../auth/keycloak';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly platformId = inject(PLATFORM_ID);
 
   async login(): Promise<void> {
+    if (!isKeycloakEnabled()) {
+      return;
+    }
+
     if (isPlatformBrowser(this.platformId)) {
       await waitForKeycloak();
       await keycloak.login({
@@ -16,6 +20,10 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
+    if (!isKeycloakEnabled()) {
+      return;
+    }
+
     if (isPlatformBrowser(this.platformId)) {
       await waitForKeycloak();
       await keycloak.logout({
@@ -25,8 +33,8 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return isPlatformBrowser(this.platformId)
-      && keycloak.authenticated === true;
+    return !isKeycloakEnabled()
+      || (isPlatformBrowser(this.platformId) && keycloak.authenticated === true);
   }
 
   getUsername(): string {
